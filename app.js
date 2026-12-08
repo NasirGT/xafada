@@ -21,13 +21,16 @@
   // nav
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
+  // gentle parallax on the full-bleed images
+  const imgs = [...document.querySelectorAll('.row-img,.pano-img,.fr-bg')];
+  addEventListener('scroll', () => imgs.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) el.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.06}px) scale(1.08)`; }), { passive: true });
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // reveal + count-up
   const countUp = el => { const n = +el.dataset.count, t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(e.target);
+    e.target.classList.add('in'); io.unobserve(e.target);
   }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 
@@ -38,15 +41,14 @@
   // live server status (public FiveM server list API)
   const $ = id => document.getElementById(id);
   async function server() {
-    const st = $('sc-state');
+    const st = $('sc-state'), dot = $('dot');
     try {
       const r = await fetch(`https://frontend.cfx-services.net/api/servers/single/${C.gta_code}`, { cache: 'no-store' });
       if (!r.ok) throw 0;
       const d = (await r.json()).Data, n = d.clients ?? 0, max = d.sv_maxclients || C.max_gta;
       $('sc-players').textContent = n; $('sc-max').textContent = max;
-      $('sc-bar').style.width = Math.max(3, n / max * 100) + '%';
-      st.textContent = 'Online'; st.className = 'state on';
-    } catch { st.textContent = 'Offline / restarting'; st.className = 'state off'; }
+      st.textContent = 'Server online · free to play'; dot.className = 'on';
+    } catch { st.textContent = 'Server restarting'; dot.className = 'off'; }
   }
   // Discord member counts (public invite info)
   async function discord() {
@@ -54,8 +56,7 @@
       const code = C.discord_gta.split('/').pop();
       const d = await (await fetch(`https://discord.com/api/v10/invites/${code}?with_counts=true`)).json();
       const fmt = n => n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n;
-      $('sc-members').textContent = fmt(d.approximate_member_count); $('st-members').textContent = fmt(d.approximate_member_count);
-      $('sc-presence').textContent = fmt(d.approximate_presence_count);
+      $('sc-members').textContent = fmt(d.approximate_member_count);
     } catch {}
   }
   server(); discord(); setInterval(server, 60000);

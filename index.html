@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xafada RP | FiveM GTA V Roleplay Server</title>
-<meta name="description" content="Xafada RP is a FiveM GTA V roleplay server: Somali-American city, casino, businesses, heists, police and EMS. Free to play, no whitelist. Join the Discord and connect.">
+<meta name="description" content="Xafada RP is a FiveM GTA V roleplay server: Somali-American city, casino, businesses, heists, police and EMS. Free to play. Join the Discord and connect.">
 <meta property="og:title" content="Xafada RP — FiveM GTA V Roleplay">
-<meta property="og:description" content="Somali-American city · Casino · Businesses · Heists. Free to play, no whitelist.">
+<meta property="og:description" content="Somali-American city · Casino · Businesses · Heists. Free to play.">
 <meta property="og:image" content="media/hero_poster.jpg">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#08080b">
 <link rel="icon" href="img/logo_gta.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Rye&display=swap" rel="stylesheet">
@@ -18,11 +18,9 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="img/logo_gta.png" alt=""><span>XAFADA<em>RP</em></span></a>
-  <nav>
-    <a href="#features">Features</a><a href="#join">How to join</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a href="#frontier">Red Dead</a>
-  </nav>
+  <nav><a href="#city">The city</a><a href="#join">Join</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a href="#frontier">Red Dead</a></nav>
   <div class="nav-cta">
-    <a class="btn btn-ghost btn-sm" data-link="discord_gta" href="#"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord</a>
+    <a class="lnk" data-link="discord_gta" href="#">Discord</a>
     <a class="btn btn-red btn-sm" data-link="play_gta" href="#">Play now</a>
   </div>
 </header>
@@ -30,109 +28,99 @@
 <section class="hero" id="top">
   <video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="media/hero_poster.jpg"><source src="media/hero.mp4" type="video/mp4"></video>
   <div class="hero-shade"></div>
-  <div class="hero-grid wrap">
-    <div class="hero-copy">
-      <div class="badge reveal"><i></i>Server online · Free to play · No whitelist</div>
-      <h1 class="reveal">XAFADA <span>RP</span></h1>
-      <p class="lead reveal">A Somali-American city on FiveM. Build a business, run a crew, pull off the heist — or wear the badge and stop it.</p>
-      <div class="cta reveal">
-        <a class="btn btn-red" data-link="play_gta" href="#"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Connect now</a>
-        <a class="btn btn-ghost" data-link="discord_gta" href="#">Join the Discord</a>
-      </div>
-      <div class="connect reveal">
-        <span class="k">F8</span><code id="connect-cmd">connect cfx.re/join/…</code>
-        <button id="copy" type="button">Copy</button>
-      </div>
+  <div class="hero-copy wrap">
+    <p class="live reveal"><i id="dot"></i><span id="sc-state">Checking server…</span></p>
+    <h1 class="reveal">XAFADA <span>RP</span></h1>
+    <p class="lead reveal">A Somali-American city on FiveM. Build a business, run a crew, pull off the heist — or wear the badge and stop it.</p>
+    <div class="cta reveal">
+      <a class="btn btn-red" data-link="play_gta" href="#"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Connect now</a>
+      <a class="lnk big" data-link="discord_gta" href="#">Join the Discord <span>→</span></a>
     </div>
-    <aside class="statcard reveal">
-      <div class="sc-head"><img src="img/logo_gta.png" alt=""><div><b>Xafada RP</b><span id="sc-state" class="state">checking…</span></div></div>
-      <div class="sc-row"><span>Players in city</span><b><em id="sc-players">–</em> / <em id="sc-max">48</em></b></div>
-      <div class="bar"><i id="sc-bar"></i></div>
-      <div class="sc-row"><span>Discord members</span><b id="sc-members">–</b></div>
-      <div class="sc-row"><span>Online in Discord</span><b id="sc-presence">–</b></div>
-      <div class="sc-row"><span>Framework</span><b>QBox · ox</b></div>
-      <a class="btn btn-red btn-block" data-link="play_gta" href="#">Connect</a>
-    </aside>
-  </div>
-  <a class="scroll" href="#stats" aria-label="scroll"><span></span></a>
-</section>
-
-<section class="stats" id="stats">
-  <div class="wrap stats-in">
-    <div class="stat reveal"><b data-count="187">0</b><span>Scripts running</span></div>
-    <div class="stat reveal"><b id="st-members">–</b><span>Discord members</span></div>
-    <div class="stat reveal"><b>48</b><span>Player slots</span></div>
-    <div class="stat reveal"><b>24/7</b><span>Hosted in Chicago</span></div>
+    <div class="nums reveal">
+      <div><b><em id="sc-players">–</em><small>/<em id="sc-max">48</em></small></b><span>in the city</span></div>
+      <div><b id="sc-members">–</b><span>Discord members</span></div>
+      <div><b>24/7</b><span>online</span></div>
+    </div>
+    <p class="f8 reveal">Or press <kbd>F8</kbd> in FiveM: <code id="connect-cmd">connect cfx.re/join/…</code> <button id="copy" type="button">copy</button></p>
   </div>
 </section>
 
-<section class="sec wrap" id="features">
-  <div class="head reveal"><p class="kicker">Life in the city</p><h2>What's waiting <span>for you</span></h2></div>
-  <div class="feat">
-    <div class="card big reveal" style="--img:url(img/club.jpg)"><div><p class="kicker">Nightlife</p><h3>Casino &amp; clubs</h3><p>Chips, tables and a nightlife that runs till sunrise.</p></div></div>
-    <div class="card reveal" style="--img:url(img/money.jpg)"><div><p class="kicker">Crime</p><h3>Heists</h3><p>Stores, banks and the big score. Plan it right.</p></div></div>
-    <div class="card reveal" style="--img:url(img/store.jpg)"><div><p class="kicker">Economy</p><h3>Businesses</h3><p>Own a shop, hire your people, build your name.</p></div></div>
-    <div class="card reveal" style="--img:url(img/meet.jpg)"><div><p class="kicker">Cars</p><h3>Car culture</h3><p>Custom rides, live dashboards, late-night meets.</p></div></div>
-    <div class="card reveal" style="--img:url(img/inside.jpg)"><div><p class="kicker">Law</p><h3>Police &amp; EMS</h3><p>Chases, arrests, prison — and medics who show up.</p></div></div>
-    <div class="card reveal" style="--img:url(img/hero.jpg)"><div><p class="kicker">Streets</p><h3>Crews</h3><p>Start a crew, claim your block, earn your rep.</p></div></div>
-    <div class="card big reveal" style="--img:url(img/party.jpg)"><div><p class="kicker">Community</p><h3>Our culture</h3><p>Weddings, block parties, crews and family. A city that feels like home.</p></div></div>
-  </div>
+<section class="intro wrap reveal">
+  <p>Casino nights. Late-night car meets. Bank jobs that go sideways. <span>A city that feels like home</span> — built by our people, for our people.</p>
 </section>
 
-<section class="why">
-  <div class="wrap why-in">
-    <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6l-9-4Z"/></svg></div><h4>Active staff</h4><p>Real people online to help, with tickets answered in Discord.</p></div>
-    <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h10v4H4zm0 6h16v4H4z"/></svg></div><h4>Custom scripts</h4><p>Our own HUD, car dashboard, menus and jobs — built for this city.</p></div>
-    <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm1 17h-2v-2h2v2Zm1.1-6.6-.9.9c-.7.7-1.2 1.3-1.2 2.7h-2v-.5c0-1.1.5-2.1 1.2-2.8l1.2-1.3a2 2 0 1 0-3.4-1.4H7a4 4 0 1 1 7.1 2.4Z"/></svg></div><h4>Easy to start</h4><p>No whitelist, no long application. Join, read the rules, play.</p></div>
-    <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-4h2v12H7zm4-6h2v18h-2zm4 9h2v9h-2zm4-4h2v13h-2z"/></svg></div><h4>Real economy</h4><p>Jobs, businesses and money that actually matter.</p></div>
-  </div>
+<div id="city">
+  <section class="row">
+    <div class="row-img" style="background-image:url(img/club.jpg)"></div>
+    <div class="row-txt wrap reveal"><p class="kicker">01 · Nightlife</p><h2>Casino <span>&amp;</span> clubs</h2><p>Chips on the table, music till sunrise. The city comes alive after dark.</p></div>
+  </section>
+  <section class="row flip">
+    <div class="row-img" style="background-image:url(img/money.jpg)"></div>
+    <div class="row-txt wrap reveal"><p class="kicker">02 · Crime</p><h2>The big <span>score</span></h2><p>Stores, banks and vaults. Plan it with your crew, get out clean — or don't.</p></div>
+  </section>
+  <section class="row">
+    <div class="row-img" style="background-image:url(img/meet.jpg)"></div>
+    <div class="row-txt wrap reveal"><p class="kicker">03 · Business &amp; cars</p><h2>Build your <span>name</span></h2><p>Own a shop, hire your people, then pull up to the meet in something custom.</p></div>
+  </section>
+  <section class="row flip">
+    <div class="row-img" style="background-image:url(img/inside.jpg)"></div>
+    <div class="row-txt wrap reveal"><p class="kicker">04 · Law</p><h2>Police <span>&amp;</span> EMS</h2><p>Chases, arrests and prison time — and medics who actually show up.</p></div>
+  </section>
+  <section class="pano">
+    <div class="pano-img" style="background-image:url(img/party.jpg)"></div>
+    <div class="pano-txt wrap reveal"><p class="kicker">05 · Community</p><h2>Our <span>culture</span></h2><p>Weddings, block parties, crews and family.</p></div>
+  </section>
+</div>
+
+<section class="why wrap">
+  <div class="reveal"><h4>Active staff</h4><p>Real people online, tickets answered in Discord.</p></div>
+  <div class="reveal"><h4>Our own scripts</h4><p>Custom HUD, car dashboard, menus and jobs.</p></div>
+  <div class="reveal"><h4>Easy to start</h4><p>Join the Discord, read the rules, play.</p></div>
+  <div class="reveal"><h4>Real economy</h4><p>Jobs and businesses where money matters.</p></div>
 </section>
 
 <section class="sec wrap" id="join">
-  <div class="head reveal"><p class="kicker">Start tonight</p><h2>How to <span>join</span></h2></div>
-  <div class="steps">
-    <div class="step reveal"><b>01</b><h3>Get FiveM</h3><p>Own GTA V on PC, then install <a href="https://fivem.net" target="_blank" rel="noopener">FiveM</a> — it's free.</p></div>
-    <div class="step reveal"><b>02</b><h3>Join the Discord</h3><p>Hop in and read the rules. That's your ticket in.</p><a class="btn btn-ghost btn-sm" data-link="discord_gta" href="#">Join Discord</a></div>
-    <div class="step reveal"><b>03</b><h3>Connect</h3><p>Hit Connect, or press F8 in FiveM and paste the connect line.</p><a class="btn btn-red btn-sm" data-link="play_gta" href="#">Connect</a></div>
-  </div>
+  <p class="kicker reveal">Start tonight</p><h2 class="reveal">How to <span>join</span></h2>
+  <ol class="steps">
+    <li class="reveal"><b>01</b><div><h3>Get FiveM</h3><p>Own GTA V on PC, then install <a href="https://fivem.net" target="_blank" rel="noopener">FiveM</a>. It's free.</p></div></li>
+    <li class="reveal"><b>02</b><div><h3>Join the Discord</h3><p>Hop in and read the rules — that's your ticket in. <a data-link="discord_gta" href="#">Join →</a></p></div></li>
+    <li class="reveal"><b>03</b><div><h3>Connect</h3><p>Hit Connect, or paste the F8 line in FiveM. <a data-link="play_gta" href="#">Connect →</a></p></div></li>
+  </ol>
 </section>
 
 <section class="sec wrap" id="rules">
-  <div class="head reveal"><p class="kicker">Keep it real</p><h2>City <span>rules</span></h2></div>
-  <div class="rules">
-    <details class="reveal" open><summary><b>1</b>Stay in character</summary><p>Stay IC while you're in the city. Use OOC chat only when you need to.</p></details>
-    <details class="reveal"><summary><b>2</b>No metagaming</summary><p>Don't use info your character wouldn't know — Discord, streams, word of mouth.</p></details>
-    <details class="reveal"><summary><b>3</b>No powergaming</summary><p>Give people a fair chance to respond. No forcing actions they can't escape.</p></details>
-    <details class="reveal"><summary><b>4</b>Value your life</summary><p>React like a real person would. A gun in your face means you listen.</p></details>
-    <details class="reveal"><summary><b>5</b>No RDM / VDM</summary><p>Every fight needs a reason in the story. Cars are not weapons.</p></details>
-    <details class="reveal"><summary><b>6</b>No cheats or exploits</summary><p>Found a bug? Report it in a ticket. Abusing it gets you removed.</p></details>
-    <details class="reveal"><summary><b>7</b>Respect out of character</summary><p>No harassment, hate or discrimination. In-character beef is fine, personal attacks are not.</p></details>
-    <details class="reveal"><summary><b>8</b>Listen to staff</summary><p>Disagree? Open a ticket after the scene — not in the middle of it.</p></details>
-  </div>
+  <p class="kicker reveal">Keep it real</p><h2 class="reveal">City <span>rules</span></h2>
+  <ol class="rules">
+    <li class="reveal"><h4>Stay in character</h4><p>Stay IC in the city. OOC chat only when you need it.</p></li>
+    <li class="reveal"><h4>No metagaming</h4><p>Don't use info your character wouldn't know.</p></li>
+    <li class="reveal"><h4>No powergaming</h4><p>Give people a fair chance to respond.</p></li>
+    <li class="reveal"><h4>Value your life</h4><p>A gun in your face means you listen.</p></li>
+    <li class="reveal"><h4>No RDM / VDM</h4><p>Every fight needs a reason. Cars are not weapons.</p></li>
+    <li class="reveal"><h4>No cheats or exploits</h4><p>Found a bug? Report it, don't abuse it.</p></li>
+    <li class="reveal"><h4>Respect out of character</h4><p>No harassment or hate. IC beef only.</p></li>
+    <li class="reveal"><h4>Listen to staff</h4><p>Disagree in a ticket after the scene.</p></li>
+  </ol>
   <p class="note reveal">Full rules and updates live in the Discord.</p>
 </section>
 
 <section class="sec wrap" id="faq">
-  <div class="head reveal"><p class="kicker">Questions</p><h2>F<span>A</span>Q</h2></div>
+  <p class="kicker reveal">Questions</p><h2 class="reveal">F<span>A</span>Q</h2>
   <div class="faq">
     <details class="reveal"><summary>Is it free?</summary><p>Yes. You only need GTA V on PC and FiveM, which is free.</p></details>
-    <details class="reveal"><summary>Do I need to apply or get whitelisted?</summary><p>No. Join the Discord, accept the rules and you can connect.</p></details>
+    <details class="reveal"><summary>Do I need to apply?</summary><p>No long application. Join the Discord, accept the rules and connect.</p></details>
     <details class="reveal"><summary>Do I need a mic?</summary><p>A working mic is strongly recommended — roleplay is voice first.</p></details>
     <details class="reveal"><summary>Can I join police or EMS?</summary><p>Yes. Ask in the Discord — jobs open up as the city grows.</p></details>
-    <details class="reveal"><summary>I found a bug or need help.</summary><p>Open a ticket in the Discord support channel and staff will help you.</p></details>
+    <details class="reveal"><summary>I found a bug or need help.</summary><p>Open a ticket in the Discord support channel.</p></details>
   </div>
 </section>
 
 <section class="frontier" id="frontier">
   <div class="fr-bg" style="background-image:url(img/redm.jpg)"></div>
-  <div class="wrap fr-in reveal">
-    <img src="img/logo_redm.png" alt="">
-    <div>
-      <p class="kicker gold">Also from Xafada · RedM</p>
-      <h2 class="rye">Xafada Frontier</h2>
-      <p>The old west, our way. Ride with a posse, work the land, or keep the peace as the law.</p>
-    </div>
-    <div class="fr-cta"><a class="btn btn-gold" data-link="play_redm" href="#">Play Red Dead</a><a class="btn btn-ghost btn-sm" data-link="discord_redm" href="#">Frontier Discord</a></div>
+  <div class="fr-in wrap reveal">
+    <p class="kicker gold">Also from Xafada · RedM</p>
+    <h2 class="rye">Xafada Frontier</h2>
+    <p>The old west, our way. Ride with a posse, work the land, or keep the peace as the law.</p>
+    <div class="cta"><a class="btn btn-gold" data-link="play_redm" href="#">Play Red Dead</a><a class="lnk big" data-link="discord_redm" href="#">Frontier Discord <span>→</span></a></div>
   </div>
 </section>
 
@@ -140,15 +128,13 @@
   <video class="final-vid" autoplay muted loop playsinline preload="none" poster="media/hero_poster.jpg"><source src="media/hero.mp4" type="video/mp4"></video>
   <div class="final-in reveal">
     <h2>Your story starts <span>tonight.</span></h2>
-    <div class="cta center"><a class="btn btn-red" data-link="play_gta" href="#">Connect now</a><a class="btn btn-ghost" data-link="discord_gta" href="#">Join the Discord</a></div>
+    <div class="cta center"><a class="btn btn-red" data-link="play_gta" href="#">Connect now</a><a class="lnk big" data-link="discord_gta" href="#">Join the Discord <span>→</span></a></div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap foot-in">
-    <div class="brand"><img src="img/logo_gta.png" alt=""><span>XAFADA<em>RP</em></span></div>
-    <div class="links"><a data-link="discord_gta" href="#">Discord</a><a data-link="discord_redm" href="#">Red Dead Discord</a><a data-link="linktree" href="#">Linktree</a><a href="#rules">Rules</a></div>
-  </div>
+<footer class="wrap">
+  <div class="brand"><img src="img/logo_gta.png" alt=""><span>XAFADA<em>RP</em></span></div>
+  <div class="links"><a data-link="discord_gta" href="#">Discord</a><a data-link="discord_redm" href="#">Red Dead Discord</a><a data-link="linktree" href="#">Linktree</a><a href="#rules">Rules</a></div>
   <p class="legal">© <span id="yr"></span> Xafada RP. Not affiliated with Rockstar Games, Take-Two Interactive or Cfx.re.</p>
 </footer>
 
