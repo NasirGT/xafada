@@ -22,7 +22,7 @@
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
   // gentle parallax on the full-bleed images
-  const imgs = [...document.querySelectorAll('.row-img,.pano-img,.fr-bg')];
+  const imgs = [];
   addEventListener('scroll', () => imgs.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) el.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.06}px) scale(1.08)`; }), { passive: true });
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -34,9 +34,9 @@
   }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 
-  // only play the bottom video when it's on screen
-  const fv = document.querySelector('.final-vid');
-  new IntersectionObserver(([e]) => e.isIntersecting ? fv.play().catch(() => {}) : fv.pause()).observe(fv);
+  // section videos only play while on screen (saves data on phones)
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
+  document.querySelectorAll('.row-img,.final-vid').forEach(v => vio.observe(v));
 
   // live server status (public FiveM server list API)
   const $ = id => document.getElementById(id);
